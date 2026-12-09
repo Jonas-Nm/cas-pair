@@ -34,11 +34,11 @@ class RandomWalk(Node):
         self.p = p
 
         # TODO 1: self.pub, a publisher of TwistStamped on the relative topic 'cmd_vel'
-
+        self.pub = self.create_publisher(TwistStamped, 'cmd_vel', 10)
         # TODO 2: self.sub, a subscription to LaserScan on 'scan' that calls self.on_scan.
         # QoS: qos_profile_sensor_data - the real robot's lidar publishes best effort, and a
         # reliable subscription gets nothing from it
-
+        self.sub = self.create_subscription(LaserScan, 'scan', self.on_scan, qos_profile_sensor_data)
         # The watchdog runs on a steady clock, not ROS time: with use_sim_time a stopped
         # simulator also stops ROS time, and a timer on it would never fire to say so.
         self.steady = Clock(clock_type=ClockType.STEADY_TIME)
