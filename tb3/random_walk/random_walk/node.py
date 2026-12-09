@@ -75,6 +75,10 @@ class RandomWalk(Node):
         self.turn = turn
         # TODO 3: turning: no forward speed, turn * turn_speed. Otherwise forward_speed, no turn.
         # Use self.send(linear, angular).
+        if turn != 0:
+            self.send(0.0, turn * p['turn_speed'])
+        else:
+            self.send(p['forward_speed'], 0.0)
 
     def send(self, linear, angular):
         msg = TwistStamped()
@@ -82,6 +86,9 @@ class RandomWalk(Node):
         msg.header.frame_id = 'base_link'
         # TODO 4: the velocities go in msg.twist: linear.x in m/s, angular.z in rad/s.
         # Then publish msg.
+        msg.twist.linear.x = linear
+        msg.twist.angular.z = angular
+        self.pub.publish(msg)
 
 
 def main(args=None):
